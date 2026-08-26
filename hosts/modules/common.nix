@@ -166,7 +166,6 @@
     btop
     killall
     nh # Yet another nix cli helper
-    pipenv
     unzip
     zstd
     firefox
@@ -208,6 +207,8 @@
     picotool
     nixd # Nixos lang server
     nixfmt-tree
+    netcat # Needed for gdscript compat in zeditor
+    gdscript-formatter
 
     # Hardware
     nvme-cli
@@ -218,6 +219,8 @@
     r2modman # modding for RiskOfRain2
     blender
     prusa-slicer
+
+    sshfs
   ];
 
   # Zsh configuration

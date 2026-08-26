@@ -22,9 +22,9 @@
     # kdiff3 # Compares and merges 2 or 3 files or directories
     kdePackages.isoimagewriter # Optional: Program to write hybrid ISO files onto USB disks
     kdePackages.partitionmanager # Optional: Manage the disk devices, partitions and file systems on your computer
+    kdePackages.filelight # Disk usage
     # Non-KDE graphical packages
-    kdePackages.yakuake
-
+    kdePackages.yakuake # Dropdown terminal
   ];
 
   hardware = {

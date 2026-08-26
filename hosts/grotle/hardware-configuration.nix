@@ -24,6 +24,7 @@
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
+  boot.supportedFilesystems = [ "nfs" ];
 
   # Load amdgpu early for correct resolution during initrd (Ryzen iGPU)
   hardware.amdgpu.initrd.enable = true;
