@@ -193,7 +193,7 @@
     wl-clipboard # Command-line copy/paste utilities for Wayland
 
     # Office
-    libreoffice-still
+    libreoffice-stable
     hunspell
     hunspellDicts.en_AU-large
 
