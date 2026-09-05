@@ -203,7 +203,6 @@
     mangohud
 
     # Development
-    vscode-fhs
     docker-compose
     thonny # rp2040 micropython development
     arduino-ide
