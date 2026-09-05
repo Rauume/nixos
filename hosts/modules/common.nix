@@ -218,7 +218,6 @@
     hardinfo2 # System information and benchmarks for Linux systems
 
     # Fun
-    r2modman # modding for RiskOfRain2
     blender
     prusa-slicer
 

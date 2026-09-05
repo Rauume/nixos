@@ -2,6 +2,7 @@
   imports = [
     ../modules/common.nix
     ../modules/easyeffects.nix
+    ../modules/r2modman.nix
   ];
 
   home.sessionVariables.NH_FLAKE = "/home/cam/Documents/nixos/";
