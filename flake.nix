@@ -66,10 +66,12 @@
       #System Config
       nixosConfigurations = {
         grotle = mkNixosConfiguration "grotle" "cam";
+        lampent = mkNixosConfiguration "lampent" "cam";
       };
       #Home Manager Config
       homeConfigurations = {
         "cam@grotle" = mkHomeConfiguration "x86_64-linux" "cam" "grotle";
+        "cam@lampent" = mkHomeConfiguration "x86_64-linux" "cam" "lampent";
       };
     };
 }
