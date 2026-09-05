@@ -4,6 +4,8 @@
     ../modules/easyeffects.nix
   ];
 
+  home.sessionVariables.NH_FLAKE = "/home/cam/Documents/nixos/";
+
   # Enable home-manager
   programs.home-manager.enable = true;
 
