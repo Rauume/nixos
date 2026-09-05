@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Directory containing flake.nix
+HOST="$(hostname)"
+
+echo "Updating $HOST..."
+echo "Flake: $NH_FLAKE"
+
+# Update flake inputs, build, and switch to the new system configuration
+nh os switch --update --hostname "$HOST" "$NH_FLAKE"
+
+# Update Home Manager
+nh home switch --configuration "cam@$HOST" "$NH_FLAKE"
