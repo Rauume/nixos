@@ -65,12 +65,10 @@
     {
       #System Config
       nixosConfigurations = {
-        nix-xps = mkNixosConfiguration "nix-xps" "cam";
         grotle = mkNixosConfiguration "grotle" "cam";
       };
       #Home Manager Config
       homeConfigurations = {
-        "cam@nix-xps" = mkHomeConfiguration "x86_64-linux" "cam" "nix-xps";
         "cam@grotle" = mkHomeConfiguration "x86_64-linux" "cam" "grotle";
       };
     };
