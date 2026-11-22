@@ -2,7 +2,7 @@
   # Zsh shell configuration
   programs.zsh = {
     enable = true;
-    # enableCompletion = true;
+    enableCompletion = true;
     plugins = [
       {
         name = pkgs.zsh-fzf-tab.pname;
@@ -73,7 +73,7 @@
       # bindkey '^A' beginning-of-line
       # bindkey '^E' end-of-line
       bindkey '^[[F' end-of-line
-      bindkey '^[[F' beginning-of-line
+      bindkey '^[[H' beginning-of-line
       bindkey '^[[3;5~' delete-word
       bindkey '^H' backward-delete-word
 

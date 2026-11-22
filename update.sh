@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 # Check if an argument was passed
 if [ -z "$1" ]; then
   echo "Usage: $0 \"machine-name\""

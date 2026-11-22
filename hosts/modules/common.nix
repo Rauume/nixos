@@ -1,7 +1,6 @@
 {
   inputs,
   lib,
-  config,
   userConfig,
   pkgs,
   ...
@@ -38,7 +37,6 @@
   boot = {
     kernelPackages = pkgs.linuxPackages_zen;
     consoleLogLevel = 0;
-    initrd.verbose = true;
     kernelParams = [
       "quiet"
       "splash"
@@ -197,11 +195,15 @@
 
     # Development
     docker-compose
-    thonny # rp2040 micropython development
+    docker-sbx
+    jq
+    pciutils
+    # thonny # rp2040 micropython development
     arduino-ide
     picotool
     nixd # Nixos lang server
     nixfmt-tree
+    nil
     netcat # Needed for gdscript compat in zeditor
     gdscript-formatter
 
