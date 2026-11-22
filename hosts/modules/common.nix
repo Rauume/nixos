@@ -19,13 +19,6 @@
     lib.filterAttrs (_: lib.isType "flake") inputs
   );
 
-  # Add inputs to legacy channels
-  nix.nixPath = [ "/etc/nix/path" ];
-  environment.etc = lib.mapAttrs' (name: value: {
-    name = "nix/path/${name}";
-    value.source = value.flake;
-  }) config.nix.registry;
-
   # Nix settings
   nix.settings = {
     experimental-features = [

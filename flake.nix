@@ -26,6 +26,8 @@
     }@inputs:
     let
       inherit (self) outputs;
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
 
       # Define user configurations
       users = {
@@ -40,38 +42,47 @@
       # Function for NixOS system configuration
       mkNixosConfiguration =
         hostname: username:
+        let
+          userConfig = users.${username};
+        in
         nixpkgs.lib.nixosSystem {
           specialArgs = {
-            inherit inputs outputs hostname;
-            userConfig = users.${username};
+            inherit
+              inputs
+              outputs
+              hostname
+              userConfig
+              ;
           };
-          modules = [ ./hosts/${hostname}/configuration.nix ];
-        };
 
-      # Function for Home Manager configuration
-      mkHomeConfiguration =
-        system: username: hostname:
-        home-manager.lib.homeManagerConfiguration {
-          pkgs = import nixpkgs { inherit system; };
-          extraSpecialArgs = {
-            inherit inputs outputs;
-            userConfig = users.${username};
-          };
           modules = [
-            ./home/${username}/${hostname}.nix
+            ./hosts/${hostname}/configuration.nix
+            home-manager.nixosModules.home-manager
+
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+
+                extraSpecialArgs = {
+                  inherit inputs outputs userConfig;
+                };
+
+                # users.${username} = import ./home/${username}/${hostname}.nix;
+                users.${username} = ./home/${username}/${hostname}.nix;
+              };
+              nixpkgs.config.allowUnfree = true;
+            }
           ];
         };
     in
     {
-      #System Config
       nixosConfigurations = {
         grotle = mkNixosConfiguration "grotle" "cam";
         lampent = mkNixosConfiguration "lampent" "cam";
       };
-      #Home Manager Config
-      homeConfigurations = {
-        "cam@grotle" = mkHomeConfiguration "x86_64-linux" "cam" "grotle";
-        "cam@lampent" = mkHomeConfiguration "x86_64-linux" "cam" "lampent";
-      };
+
+      # Formatter for `nix fmt`
+      formatter.${system} = pkgs.nixfmt-tree;
     };
 }

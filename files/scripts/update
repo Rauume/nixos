@@ -2,14 +2,11 @@
 
 set -euo pipefail
 
-# Directory containing flake.nix
-HOST="$(hostname)"
+host="$(hostname -s)"
+flake="${NH_OS_FLAKE:-${NH_FLAKE:-}}"
+: "${flake:?Set NH_OS_FLAKE or NH_FLAKE to your NixOS flake directory}"
 
-echo "Updating $HOST..."
-echo "Flake: $NH_FLAKE"
+printf 'Updating %s...\nFlake: %s\n' "$host" "$flake"
 
-# Update flake inputs, build, and switch to the new system configuration
-nh os switch --update --hostname "$HOST" "$NH_FLAKE"
-
-# Update Home Manager
-nh home switch --configuration "cam@$HOST" "$NH_FLAKE"
+# Update flake inputs, then build and switch NixOS and integrated Home Manager.
+nh os switch --update --hostname "$host" "$flake"

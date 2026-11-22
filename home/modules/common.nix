@@ -15,10 +15,4 @@
     ../modules/zed.nix
   ];
 
-  # Nixpkgs configuration
-  nixpkgs = {
-    config = {
-      allowUnfree = true;
-    };
-  };
 }

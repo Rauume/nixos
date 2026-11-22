@@ -38,10 +38,6 @@ This guide assumes you've already [installed the graphical iso](https://nixos.or
    nixosConfigurations = {
      newmachine = mkNixosConfiguration "newmachine" "username";
    };
-   # Home Manager Config
-   homeConfigurations = {
-     "username@newmachine" = mkHomeConfiguration "x86_64-linux" "username" "newmachine";
-   };
    ```
 
 3. **Add machine configs:**
@@ -103,25 +99,25 @@ This guide assumes you've already [installed the graphical iso](https://nixos.or
    }
    ```
 
-4. **Update `update.sh`:**
+4. **Review `update.sh`:**
 
-   This script automates updating the flake, and switching system and home-manager to the new config.
+   This script automates updating the flake, and switching system and Home Manager to the new config.
 
-   Update the following to match your username:
+   Home Manager is applied by the NixOS configuration, so no separate `home-manager switch` command is needed:
 
    ```sh
-   # Update home-manager packages, from the flake
-   home-manager switch --flake .#usernamehere@$1;
+   # Build and switch to the new instance, including integrated Home Manager
+   sudo nixos-rebuild switch --flake ".#$1";
    ```
 
 5. **Complete setup:**
 
    ```sh
-   # Stage your new files in Git. Otherwise, nix-shell won't build them.
+   # Stage your new files in Git. Otherwise, nix won't build them.
    git add .
 
    # Temporarily install home-manager. This will persist once install is complete.
-   nix-shell -p home-manager
+   nix shell nixpkgs#home-manager
 
    # Update the flake, and enable flakes
    nix flake update --experimental-features 'nix-command flakes'
@@ -142,11 +138,8 @@ This script is comprised of several steps:
 # Update package references/nix flake inputs
 nix flake update
 
-# Build and switch to the new instance
-sudo nixos-rebuild switch --flake .#newmachine;
-
-# Update home-manager packages, from the flake
-home-manager switch --flake .#username@newmachine;
+# Build and switch to the new instance, including integrated Home Manager
+sudo nixos-rebuild switch --flake ".#newmachine";
 ```
 
 ## References
