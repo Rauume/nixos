@@ -8,6 +8,7 @@
 {
   imports = [
     ../modules/flatpak.nix
+    ../modules/avahi.nix
   ];
 
   # Nixpkgs configuration
