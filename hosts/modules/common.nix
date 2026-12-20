@@ -216,6 +216,7 @@
     # Fun
     blender
     prusa-slicer
+    heroic
 
     sshfs
   ];
