@@ -36,7 +36,7 @@
 
   # Boot settings
   boot = {
-    kernelPackages = pkgs.linuxPackages_zen;
+    kernelPackages = lib.mkDefault pkgs.linuxPackages_latest; # Hosts can override
     consoleLogLevel = 0;
     kernelParams = [
       "quiet"
