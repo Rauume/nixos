@@ -10,6 +10,7 @@
     ../modules/kde.nix
     ../modules/bigscreen.nix
     ../modules/tv-cec.nix
+    ../modules/waydroid.nix
     ../modules/piper.nix
     ../modules/steam.nix
   ];
