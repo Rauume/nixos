@@ -8,6 +8,8 @@
     ./hardware-configuration.nix
     ../modules/common.nix
     ../modules/kde.nix
+    ../modules/bigscreen.nix
+    ../modules/tv-cec.nix
     ../modules/piper.nix
     ../modules/steam.nix
   ];
